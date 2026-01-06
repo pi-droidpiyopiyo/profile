@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>代表プロフィール｜Aurora Tech Solutions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: #222;
+      background-color: #f5f7f9;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #0b1c2d;
+      color: #fff;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    section {
+      margin-bottom: 80px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      border-left: 5px solid #0b1c2d;
+      padding-left: 15px;
+    }
+
+    .profile {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .profile img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #ddd;
+    }
+
+    .profile-text {
+      flex: 1;
+    }
+
+    .profile-text h3 {
+      font-size: 22px;
+      margin-bottom: 5px;
+    }
+
+    .profile-text p.role {
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 6px;
+    }
+
+    .cta {
+      text-align: center;
+    }
+
+    .cta a {
+      display: inline-block;
+      background: #0b1c2d;
+      color: #fff;
+      padding: 15px 40px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .cta a:hover {
+      background: #163a5f;
+    }
+
+    footer {
+      background: #e9edf1;
+      color: #555;
+      font-size: 14px;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 28px;
+      }
+      .profile {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Alex Morgan</h1>
+  <p>Founder & CEO｜Aurora Tech Solutions</p>
+</header>
+
+<main>
+
+  <section>
+    <h2>プロフィール</h2>
+    <div class="box profile">
+      <img src="https://via.placeholder.com/400x400" alt="代表写真（仮）">
+      <div class="profile-text">
+        <h3>Alex Morgan</h3>
+        <p class="role">Founder & Chief Executive Officer</p>
+        <p>
+          Aurora Tech Solutionsの創業者兼CEO。  
+          グローバル市場におけるテクノロジー戦略と組織成長を専門とし、
+          複数の国際プロジェクトをリードしてきた。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>経歴・専門分野</h2>
+    <div class="box">
+      <p>
+        大手IT企業およびスタートアップにて20年以上の経験を持ち、
+        ソフトウェア開発、事業戦略、組織マネジメントを横断的に経験。
+      </p>
+      <p>
+        特に「持続可能な成長」と「エンジニア主導の組織文化」を重視し、
+        多様性と専門性を尊重するチーム作りに注力している。
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>リーダーシップとビジョン</h2>
+    <div class="box">
+      <p>
+        私たちの使命は、テクノロジーを通じて企業と社会の可能性を拡張することです。
+        短期的な成果だけでなく、長期的に価値を生み続ける組織を目指しています。
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>採用について</h2>
+    <div class="box">
+      <p>
+        Aurora Tech Solutionsでは、自律的に考え行動できるプロフェッショナルを歓迎しています。
+        国籍・年齢・バックグラウンドに関係なく、挑戦意欲と誠実さを重視します。
+      </p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Careers</h2>
+    <p>私たちのビジョンに共感していただける方は、ぜひ採用情報をご覧ください。</p>
+    <a href="#">採用ページを見る</a>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    ※本ページはデモンストレーション用に作成された架空の企業・人物紹介ページです。
+  </p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll("section");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
